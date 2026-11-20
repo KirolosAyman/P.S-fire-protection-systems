@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<Base title="حلول حماية المدارس" description="أنظمة إنذار وإطفاء وخطط إخلاء آمنة للمدارس والجامعات." hideChrome>
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <section class="grid gap-8 md:grid-cols-2">
+      <div>
+        <p class="mb-3 font-bold text-brand">حلول للمدارس والجامعات</p>
+        <h1 class="mb-5 text-4xl font-extrabold leading-tight">بيئة آمنة للطلاب والكوادر التعليمية</h1>
+        <p class="mb-6 text-lg text-gray-700">نطوّر نظامًا مناسبًا للمبنى والفصول والممرات والمباني الملحقّة، مع صيانة دورية وخطط إخلاء واضحة.</p>
+        <ul class="space-y-3 font-semibold">
+          <li>✓ كاشفات ولوحات إنذار وأنظمة إطفاء</li>
+          <li>✓ تحديد نقاط الخطر ومسارات الإخلاء</li>
+          <li>✓ صيانة دورية وتدريب على الاستجابة</li>
+        </ul>
+      </div>
+      <LeadForm id="school-lead" />
+    </section>
+  </main>
+</Base>

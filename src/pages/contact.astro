@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site } from '../config/site';
+import { waLink } from '../lib/url';
+---
+
+<Base title="تواصل معنا" description="اطلب معاينة مجانية لأنظمة الحماية من الحريق.">
+  <section class="section grid gap-10 md:grid-cols-2">
+    <div>
+      <h1 class="h2">تواصل معنا</h1>
+      <p class="mb-6 text-gray-600">املا الفورم وهنرد عليك خلال 24 ساعة، أو كلمنا مباشرة.</p>
+      <ul class="space-y-3 font-semibold">
+        <li>📞 <a href={`tel:${site.phoneTel}`} dir="ltr" class="hover:text-brand">{site.phoneDisplay}</a></li>
+        <li>💬 <a href={waLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" class="hover:text-brand">واتساب</a></li>
+        <li>✉️ <a href={`mailto:${site.email}`} class="hover:text-brand">{site.email}</a></li>
+        <li>📍 {site.address}</li>
+      </ul>
+    </div>
+    <LeadForm id="contact-form" />
+  </section>
+</Base>

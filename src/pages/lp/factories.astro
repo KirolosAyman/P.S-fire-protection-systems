@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<Base title="حلول حماية المصانع" description="معاينة وأنظمة إطفاء وإنذار ورشاشات للمصانع والمخازن." hideChrome>
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <section class="grid gap-8 md:grid-cols-2">
+      <div>
+        <p class="mb-3 font-bold text-brand">حلول مخصصة للمصانع والمخازن</p>
+        <h1 class="mb-5 text-4xl font-extrabold leading-tight">احمِ خط الإنتاج والمخزون من مخاطر الحريق</h1>
+        <p class="mb-6 text-lg text-gray-700">معاينة ميدانية، تصميم وتنفيذ أنظمة الإطفاء والإنذار والرشاشات، والصيانة والتوثيق لمتطلبات التشغيل والترخيص.</p>
+        <ul class="space-y-3 font-semibold">
+          <li>✓ دراسة مخاطر المكان والاحتياجات</li>
+          <li>✓ أنظمة إنذار وإطفاء ورشاشات متكاملة</li>
+          <li>✓ عرض سعر واضح وخطة تنفيذ ومتابعة</li>
+        </ul>
+      </div>
+      <LeadForm id="factory-lead" />
+    </section>
+  </main>
+</Base>

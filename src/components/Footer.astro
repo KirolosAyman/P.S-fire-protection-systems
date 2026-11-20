@@ -1,0 +1,36 @@
+---
+import { nav, site } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<footer class="mt-10 bg-ink text-gray-300">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
+    <div>
+      <div class="mb-3 inline-block rounded-xl bg-white p-3">
+        <img
+          src={url('logo-tagline.png')}
+          alt={site.name}
+          width="500"
+          height="362"
+          class="h-auto w-44"
+          loading="lazy"
+        />
+      </div>
+      <p class="text-sm">{site.tagline}</p>
+    </div>
+    <div>
+      <p class="mb-2 font-bold text-white">روابط</p>
+      <ul class="space-y-1 text-sm">
+        {nav.map((i) => <li><a class="hover:text-white" href={url(i.href)}>{i.label}</a></li>)}
+        <li><a class="hover:text-white" href={url('privacy/')}>سياسة الخصوصية</a></li>
+      </ul>
+    </div>
+    <div class="text-sm">
+      <p class="mb-2 font-bold text-white">تواصل</p>
+      <p><a href={`tel:${site.phoneTel}`} class="hover:text-white" dir="ltr">{site.phoneDisplay}</a></p>
+      <p><a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a></p>
+      <p>{site.address}</p>
+    </div>
+  </div>
+  <p class="border-t border-white/10 py-4 text-center text-xs">© {new Date().getFullYear()} {site.name}. جميع الحقوق محفوظة.</p>
+</footer>

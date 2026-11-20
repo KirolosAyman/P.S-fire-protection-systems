@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { sectors } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<Base title="القطاعات" description="حلول حماية من الحريق للمصانع والمدارس والمباني التجارية والمستشفيات.">
+  <section class="section">
+    <h1 class="h2">القطاعات اللي بنخدمها</h1>
+    <p class="mb-8 text-gray-600">نطوّر حلول الحماية حسب مخاطر ونشاط كل قطاع، مع عناية خاصة بالتنظيمات والمتطلبات التشغيلية.</p>
+    <div class="grid gap-6 md:grid-cols-2">
+      {sectors.map((s) => (
+        <article id={s.id} class="rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <h2 class="mb-2 text-xl font-extrabold">{s.title}</h2>
+          <p class="text-gray-600">{s.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-10 text-center">
+      <a href={url('contact/')} class="btn btn-primary">اطلب معاينة مجانية</a>
+    </div>
+  </section>
+</Base>

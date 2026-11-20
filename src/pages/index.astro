@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { services, sectors, trust, site } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<Base>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-soft to-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div>
+        <p class="mb-3 font-bold text-brand">{site.tagline}</p>
+        <h1 class="mb-4 text-3xl font-extrabold leading-tight md:text-5xl">
+          أنظمة حماية من الحريق لمصنعك أو مدرستك أو مبناك، <span class="text-brand">بدون وجع دماغ</span>
+        </h1>
+        <p class="mb-6 text-lg text-gray-700">
+          قولنا احتياجك، وإحنا نوصّلك بشركة معتمدة تعاينلك وتنفّذ وتصيّن، ومطابقة لاشتراطات الدفاع المدني.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href={url('contact/')} class="btn btn-primary">اطلب معاينة مجانية</a>
+          <a href={url('services/')} class="btn btn-ghost">شوف الخدمات</a>
+        </div>
+      </div>
+      <LeadForm id="hero-form" compact />
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="section !py-8">
+    <div class="grid gap-4 md:grid-cols-3">
+      {trust.map((t) => (
+        <div class="rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
+          <p class="text-2xl font-extrabold text-brand">{t.n}</p>
+          <p class="text-gray-700">{t.t}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <h2 class="h2">خدماتنا</h2>
+    <p class="mb-8 text-gray-600">كل اللي محتاجه عشان مكانك يبقى آمن ومرخّص.</p>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s) => (
+        <article class="rounded-2xl border border-gray-100 p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <div class="mb-3 text-4xl" aria-hidden="true">{s.icon}</div>
+          <h3 class="mb-2 text-lg font-extrabold">{s.title}</h3>
+          <p class="text-sm text-gray-600">{s.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section class="bg-soft">
+    <div class="section">
+      <h2 class="h2">بنخدم مين؟</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {sectors.map((s) => (
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="mb-1 text-lg font-extrabold">{s.title}</h3>
+            <p class="text-gray-600">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <h2 class="h2">إزاي بنشتغل؟</h2>
+    <ol class="mt-6 grid gap-5 md:grid-cols-3">
+      {['تبعت طلبك', 'بنوصّلك بالشركة المناسبة', 'معاينة وعرض سعر وتنفيذ'].map((t, i) => (
+        <li class="flex items-center gap-4 rounded-2xl border border-gray-100 p-5">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand font-extrabold text-white">{i + 1}</span>
+          <span class="font-bold">{t}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand text-white">
+    <div class="mx-auto max-w-4xl px-4 py-12 text-center">
+      <h2 class="mb-3 text-2xl font-extrabold md:text-3xl">السلامة من الحريق مش اختيار، دي ضرورة</h2>
+      <a href={url('contact/')} class="btn bg-white text-brand hover:bg-gray-100">ابدأ دلوقتي</a>
+    </div>
+  </section>
+</Base>

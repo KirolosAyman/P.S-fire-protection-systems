@@ -1,0 +1,121 @@
+---
+import { sectors } from '../config/site';
+
+interface Props {
+  id?: string;
+  compact?: boolean;
+}
+const { id = 'lead-form', compact = false } = Astro.props;
+const field = 'w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20';
+---
+
+<form id={id} data-lead-form novalidate class="space-y-4 rounded-2xl bg-white p-6 shadow-xl ring-1 ring-gray-100">
+  <h3 class="text-xl font-extrabold">اطلب معاينة مجانية</h3>
+
+  <div>
+    <label for={`${id}-name`} class="mb-1 block text-sm font-semibold">الاسم</label>
+    <input id={`${id}-name`} name="name" required maxlength="80" autocomplete="name" class={field} />
+  </div>
+
+  <div>
+    <label for={`${id}-phone`} class="mb-1 block text-sm font-semibold">رقم الموبايل / واتساب</label>
+    <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" dir="ltr" class={field} />
+  </div>
+
+  {!compact && (
+    <>
+      <div>
+        <label for={`${id}-company`} class="mb-1 block text-sm font-semibold">اسم الشركة / المكان (اختياري)</label>
+        <input id={`${id}-company`} name="company" maxlength="100" autocomplete="organization" class={field} />
+      </div>
+      <div>
+        <label for={`${id}-email`} class="mb-1 block text-sm font-semibold">الإيميل (اختياري)</label>
+        <input id={`${id}-email`} name="email" type="email" maxlength="120" autocomplete="email" dir="ltr" class={field} />
+      </div>
+    </>
+  )}
+
+  <div>
+    <label for={`${id}-sector`} class="mb-1 block text-sm font-semibold">نوع المكان</label>
+    <select id={`${id}-sector`} name="sector" class={field}>
+      <option value="">اختر...</option>
+      {sectors.map((s) => <option value={s.title}>{s.title}</option>)}
+      <option value="أخرى">أخرى</option>
+    </select>
+  </div>
+
+  {!compact && (
+    <div>
+      <label for={`${id}-message`} class="mb-1 block text-sm font-semibold">محتاج إيه؟ (اختياري)</label>
+      <textarea id={`${id}-message`} name="message" rows="3" maxlength="800" class={field}></textarea>
+    </div>
+  )}
+
+  <!-- Honeypot: البوتات بتملاه، الإنسان مش بيشوفه -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-full">ابعت الطلب</button>
+  <p data-status role="status" aria-live="polite" class="min-h-6 text-center text-sm"></p>
+  <p class="text-center text-xs text-gray-500">بياناتك بتتستخدم للرد على طلبك بس.</p>
+</form>
+
+<script>
+  import { submitLead, hubspotConfigured } from '../lib/hubspot';
+
+  const COOLDOWN_MS = 60_000;
+  const PHONE_RE = /^\+?[0-9\s-]{8,15}$/;
+
+  document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const say = (msg: string, ok = false) => {
+      status.textContent = msg;
+      status.className = `min-h-6 text-center text-sm ${ok ? 'text-green-700' : 'text-brand'}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+
+      // 1) honeypot: نتظاهر بالنجاح بدون إرسال
+      if (fd.get('website')) return say('تم استلام طلبك ✅', true);
+
+      // 2) تحقق بسيط من الجهاز (التحقق الحقيقي لازم يتعمل كمان على HubSpot)
+      const name = String(fd.get('name') ?? '').trim();
+      const phone = String(fd.get('phone') ?? '').trim();
+      if (name.length < 2) return say('من فضلك اكتب اسمك');
+      if (!PHONE_RE.test(phone)) return say('رقم الموبايل غير صحيح');
+
+      // 3) كولداون بسيط ضد الضغط المتكرر
+      try {
+        const last = Number(localStorage.getItem('lead_last') ?? 0);
+        if (Date.now() - last < COOLDOWN_MS) return say('تم إرسال طلبك، استنى دقيقة قبل إرسال طلب جديد');
+      } catch {}
+
+      if (!hubspotConfigured) return say('الإرسال غير مفعّل بعد، كلمنا على واتساب');
+
+      btn.disabled = true;
+      say('جاري الإرسال...');
+      try {
+        await submitLead({
+          name,
+          phone,
+          email: String(fd.get('email') ?? '').trim() || undefined,
+          company: String(fd.get('company') ?? '').trim() || undefined,
+          sector: String(fd.get('sector') ?? '') || undefined,
+          message: String(fd.get('message') ?? '').trim() || undefined,
+        });
+        try { localStorage.setItem('lead_last', String(Date.now())); } catch {}
+        form.reset();
+        say('تم استلام طلبك ✅ هنكلمك خلال 24 ساعة', true);
+        window.dispatchEvent(new CustomEvent('lead-success'));
+      } catch {
+        say('حصلت مشكلة. جرّب تاني أو كلمنا على واتساب');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { services } from '../config/site';
+import { url } from '../lib/url';
+---
+
+<Base title="خدماتنا" description="أنظمة إطفاء وإنذار ورشاشات وحلول سلامة مطابقة لاشتراطات الدفاع المدني.">
+  <section class="section">
+    <h1 class="h2">خدماتنا</h1>
+    <p class="mb-8 text-gray-600">حلول متكاملة تبدأ بالمعاينة وتنتهي بالتنفيذ والتشغيل والصيانة وفق احتياجات المكان واشتراطات الجهات المختصة.</p>
+    <div class="grid gap-6 md:grid-cols-2">
+      {services.map((s) => (
+        <article id={s.id} class="rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div class="mb-2 text-4xl" aria-hidden="true">{s.icon}</div>
+          <h2 class="mb-2 text-xl font-extrabold">{s.title}</h2>
+          <p class="text-gray-600">{s.text}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-10 text-center">
+      <a href={url('contact/')} class="btn btn-primary">اطلب معاينة مجانية</a>
+    </div>
+  </section>
+</Base>
