@@ -10,11 +10,13 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
+  overflow-x: clip;
 }
 
 .btn {
