@@ -7,12 +7,12 @@ import { url } from '../lib/url';
 
 <Base>
   <!-- Hero -->
-  <section class="bg-gradient-to-b from-soft to-white">
-    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
-      <div>
+  <section class="hero-section bg-gradient-to-b from-soft to-white">
+    <div class="hero-content mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+      <div class="hero-copy">
         <p class="mb-3 font-bold text-brand">{site.tagline}</p>
         <h1 class="mb-4 text-3xl font-extrabold leading-tight md:text-5xl">
-          أنظمة حماية من الحريق لمصنعك أو مدرستك أو مبناك، <span class="text-brand">بدون وجع دماغ</span>
+          أنظمة حماية من الحريق لمصنعك أو مدرستك أو مبناك
         </h1>
         <p class="mb-6 text-lg text-gray-700">
           قولنا احتياجك، وإحنا نوصّلك بشركة معتمدة تعاينلك وتنفّذ وتصيّن، ومطابقة لاشتراطات الدفاع المدني.
@@ -20,6 +20,69 @@ import { url } from '../lib/url';
         <div class="flex flex-wrap gap-3">
           <a href={url('contact/')} class="btn btn-primary">اطلب معاينة مجانية</a>
           <a href={url('services/')} class="btn btn-ghost">شوف الخدمات</a>
+        </div>
+        <div class="hero-scene" data-hero-scene aria-hidden="true">
+          <svg class="hero-scene-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="hero-fire-gradient" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#ffd166" />
+                <stop offset=".48" stop-color="#ff6b22" />
+                <stop offset="1" stop-color="#d40000" />
+              </linearGradient>
+              <linearGradient id="hero-extinguisher-gradient" x1="0" x2="1">
+                <stop offset="0" stop-color="#9c0000" />
+                <stop offset=".45" stop-color="#ed1717" />
+                <stop offset="1" stop-color="#b50000" />
+              </linearGradient>
+            </defs>
+            <path class="hero-ground" d="M0 390 Q600 370 1200 390" />
+            <g class="hero-flames">
+              <path class="hero-flame hero-flame--outer" d="M470 390 C435 350 478 324 474 281 C510 311 503 335 519 346 C520 313 552 287 547 244 C601 295 618 332 603 390Z" />
+              <path class="hero-flame hero-flame--mid" d="M520 390 C494 354 525 333 529 304 C555 329 558 345 570 356 C579 331 598 317 595 282 C630 321 640 355 620 390Z" />
+              <path class="hero-flame hero-flame--inner" d="M548 390 C535 365 558 349 560 330 C578 350 582 364 590 390Z" />
+            </g>
+            <g class="hero-smoke">
+              <circle cx="542" cy="300" r="20" />
+              <circle cx="572" cy="274" r="25" />
+              <circle cx="601" cy="298" r="18" />
+            </g>
+            <g transform="translate(130 0)">
+              <g class="hero-extinguisher hero-extinguisher--left">
+                <path d="M113 235h17v-15h31v15h13v13h-7v118q0 12-12 12h-38q-12 0-12-12V248h-7v-8q0-5 5-5Z" fill="url(#hero-extinguisher-gradient)" />
+                <path d="M132 221v-16h28v15M141 205v-12h34v8" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round" />
+                <path d="M173 202q26 0 22 31l-11 24" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round" />
+                <rect x="113" y="278" width="54" height="43" rx="3" fill="#fff" />
+                <path d="M122 291h36m-36 9h28" stroke="#d40000" stroke-width="4" />
+                <path d="M128 364h39" stroke="#333" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </g>
+            <g transform="translate(-150 0)">
+              <g class="hero-extinguisher hero-extinguisher--right">
+                <path d="M1060 235h17v-15h31v15h13v13h-7v118q0 12-12 12h-38q-12 0-12-12V248h-7v-8q0-5 5-5Z" fill="url(#hero-extinguisher-gradient)" />
+                <path d="M1079 221v-16h28v15M1088 205v-12h34v8" fill="none" stroke="#333" stroke-width="8" stroke-linecap="round" />
+                <path d="M1120 202q26 0 22 31l-11 24" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round" />
+                <rect x="1060" y="278" width="54" height="43" rx="3" fill="#fff" />
+                <path d="M1069 291h36m-36 9h28" stroke="#d40000" stroke-width="4" />
+                <path d="M1075 364h39" stroke="#333" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </g>
+            <g transform="translate(240 0)">
+              <g class="hero-extinguisher hero-extinguisher--middle">
+                <path d="M247 284h12v-11h22v11h9v9h-5v84q0 9-9 9h-27q-9 0-9-9v-84h-5v-6q0-3 4-3Z" fill="url(#hero-extinguisher-gradient)" />
+                <path d="M260 274v-12h20v11m-14-11v-9h24" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round" />
+                <rect x="248" y="314" width="39" height="31" rx="3" fill="#fff" />
+                <path d="M254 324h27m-27 7h20" stroke="#d40000" stroke-width="3" />
+              </g>
+            </g>
+            <g class="hero-safe">
+              <path d="M600 178 645 194v35q0 42-45 63-45-21-45-63v-35Z" fill="#168a4a" />
+              <path d="m578 229 15 15 30-34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+          </svg>
+          <span class="hero-ember" style="--ember-x: 12%; --ember-y: 68%; --ember-delay: -1s"></span>
+          <span class="hero-ember hero-ember--hide-mobile" style="--ember-x: 25%; --ember-y: 82%; --ember-delay: -3s"></span>
+          <span class="hero-ember" style="--ember-x: 78%; --ember-y: 70%; --ember-delay: -2s"></span>
+          <span class="hero-ember hero-ember--hide-mobile" style="--ember-x: 88%; --ember-y: 84%; --ember-delay: -4s"></span>
         </div>
       </div>
       <LeadForm id="hero-form" compact />
@@ -31,7 +94,7 @@ import { url } from '../lib/url';
     <div class="grid gap-4 md:grid-cols-3">
       {trust.map((t) => (
         <div class="rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
-          <p class="text-2xl font-extrabold text-brand">{t.n}</p>
+          <p class="text-2xl font-extrabold text-brand" data-counter={t.n.match(/^\d+/)?.[0]}>{t.n}</p>
           <p class="text-gray-700">{t.t}</p>
         </div>
       ))}
@@ -88,4 +151,80 @@ import { url } from '../lib/url';
       <a href={url('contact/')} class="btn bg-white text-brand hover:bg-gray-100">ابدأ دلوقتي</a>
     </div>
   </section>
+
+  <script is:inline>
+    (() => {
+      const scene = document.querySelector('[data-hero-scene]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const counters = document.querySelectorAll('[data-counter]');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const target = Number(entry.target.getAttribute('data-counter'));
+            const original = entry.target.textContent || '';
+            const suffix = original.replace(/^\d+/, '');
+            let startedAt;
+
+            const updateCount = (timestamp) => {
+              if (startedAt === undefined) startedAt = timestamp;
+              const progress = Math.min((timestamp - startedAt) / 1000, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              entry.target.textContent = `${Math.round(target * eased)}${suffix}`;
+              if (progress < 1) window.requestAnimationFrame(updateCount);
+            };
+
+            window.requestAnimationFrame(updateCount);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach((counter) => counterObserver.observe(counter));
+      }
+
+      if (!scene || !('IntersectionObserver' in window) || reducedMotion) return;
+      let sprayTimer;
+      let cycleTimer;
+
+      const spray = () => {
+        const bounds = scene.getBoundingClientRect();
+        const mobile = window.matchMedia('(max-width: 640px)').matches;
+        const count = mobile ? 8 : 18;
+        const sources = [
+          { x: 14, y: 65, direction: 1 },
+          { x: 86, y: 65, direction: -1 },
+        ];
+
+        sources.forEach((source) => {
+          for (let index = 0; index < count; index += 1) {
+            const particle = document.createElement('span');
+            particle.className = 'hero-foam-particle';
+            particle.style.left = `${source.x + (Math.random() * 2 - 1)}%`;
+            particle.style.top = `${source.y + (Math.random() * 3 - 1.5)}%`;
+            particle.style.setProperty('--spray-x', `${bounds.width * 0.32 * source.direction}px`);
+            particle.style.setProperty('--spray-y', `${-bounds.height * (0.08 + Math.random() * 0.1)}px`);
+            particle.style.setProperty('--spray-delay', `${index * 24}ms`);
+            particle.style.setProperty('--particle-size', `${4 + Math.random() * 7}px`);
+            scene.appendChild(particle);
+            window.setTimeout(() => particle.remove(), 1500);
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          scene.classList.add('is-active');
+          sprayTimer = window.setTimeout(spray, 1700);
+          cycleTimer = window.setInterval(spray, 8000);
+        } else {
+          scene.classList.remove('is-active');
+          window.clearTimeout(sprayTimer);
+          window.clearInterval(cycleTimer);
+          scene.querySelectorAll('.hero-foam-particle').forEach((particle) => particle.remove());
+        }
+      }, { threshold: 0.12 });
+
+      observer.observe(scene);
+      document.querySelector('.hero-copy')?.classList.add('is-revealed');
+    })();
+  </script>
 </Base>

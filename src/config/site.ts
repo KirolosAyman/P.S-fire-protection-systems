@@ -18,7 +18,7 @@ export const site = {
 
 export const nav = [
   { label: 'الرئيسية', href: '' },
-  { label: 'خدماتنا', href: 'services/' },
+  { label: 'المنتجات', href: 'services/' },
   { label: 'القطاعات', href: 'sectors/' },
   { label: 'من نحن', href: 'about/' },
   { label: 'تواصل معنا', href: 'contact/' },
