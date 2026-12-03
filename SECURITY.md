@@ -11,7 +11,7 @@
 
 ## اللي موجود فعلاً
 
-- CSP عبر `<meta>` (connect-src محدد لـ api.hsforms.com، `object-src 'none'`، `base-uri 'self'`).
+- CSP عبر `<meta>` و`public/_headers` (connect-src محدد لـ HubSpot US/EU، `object-src 'none'`، `base-uri 'self'`).
 - Honeypot + cooldown 60 ثانية + تحقق من المدخلات في الفورم.
 - Fonts محلية (مفيش طلبات لـGoogle Fonts).
 - GitHub Actions بأقل صلاحيات (`contents: read`).
