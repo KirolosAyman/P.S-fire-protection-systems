@@ -11,8 +11,8 @@
 - [ ] الدومين (لو هيشتروا دومين مخصص) → `SITE_URL` / `BASE_PATH` / `robots.txt`
 
 ## HubSpot (محتاج حساب)
-- [ ] إنشاء الفورم وأخذ Portal ID و Form ID → GitHub Variables
-- [ ] إنشاء custom properties: `sector`, `utm_source`, `utm_medium`, `utm_campaign`, `source_page`، ثم نقل القيم من `message` لحقول مستقلة في `src/lib/hubspot.ts`
+- [x] إنشاء الفورم وأخذ Portal ID و Form ID → GitHub Variables (`149913601` / `26672d68-381a-4ca1-80f0-fa5375cf3c79`، مركز البيانات `eu1`)
+- [x] إرسال `sector` وحقول UTM و`source_page` كحقول مستقلة من `src/lib/hubspot.ts`، مع حفظ UTM في `sessionStorage`
 - [ ] Pipeline للصفقات: جديد → تم التواصل → معاينة → أحيل للشركة → تم التعاقد → عمولة مستلمة
 - [ ] Workflow إشعار فوري (إيميل/واتساب) عند ليد جديد
 - [ ] تفعيل spam protection في إعدادات الفورم

@@ -30,6 +30,7 @@ jobs:
           # قيم عامة (Variables مش Secrets): Settings > Secrets and variables > Actions > Variables
           PUBLIC_HUBSPOT_PORTAL_ID: ${{ vars.PUBLIC_HUBSPOT_PORTAL_ID }}
           PUBLIC_HUBSPOT_FORM_ID: ${{ vars.PUBLIC_HUBSPOT_FORM_ID }}
+          PUBLIC_HUBSPOT_REGION: ${{ vars.PUBLIC_HUBSPOT_REGION }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ vars.PUBLIC_META_PIXEL_ID }}
 

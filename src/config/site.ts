@@ -32,10 +32,11 @@ export const services = [
 ] as const;
 
 export const sectors = [
-  { id: 'factories', title: 'المصانع', text: 'حماية خطوط الإنتاج والمخازن ومتطلبات التأمين والترخيص.' },
+  { id: 'factories', title: 'مصانع', text: 'حماية خطوط الإنتاج والمخازن ومتطلبات التأمين والترخيص.' },
   { id: 'schools', title: 'المدارس والجامعات', text: 'أنظمة آمنة للطلاب مع خطط إخلاء وصيانة دورية.' },
   { id: 'commercial', title: 'المباني التجارية والإدارية', text: 'مولات ومكاتب وأبراج، تركيب شامل وعقود صيانة.' },
-  { id: 'hospitals-hotels', title: 'المستشفيات والفنادق', text: 'أنظمة عالية الاعتمادية تعمل 24 ساعة.' },
+  { id: 'hospitals', title: 'المستشفيات', text: 'أنظمة عالية الاعتمادية تعمل 24 ساعة.' },
+  { id: 'hotels', title: 'الفنادق', text: 'أنظمة عالية الاعتمادية تعمل 24 ساعة.' },
 ] as const;
 
 export const trust = [

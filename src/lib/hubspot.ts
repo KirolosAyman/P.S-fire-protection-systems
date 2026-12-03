@@ -6,54 +6,69 @@
 export interface LeadPayload {
   name: string;
   phone: string;
-  email?: string;
-  company?: string;
-  sector?: string;
-  message?: string;
+  sector: string;
 }
 
 const PORTAL_ID = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID as string | undefined;
 const FORM_ID = import.meta.env.PUBLIC_HUBSPOT_FORM_ID as string | undefined;
+const REGION = import.meta.env.PUBLIC_HUBSPOT_REGION as string | undefined;
+const HUBSPOT_ENDPOINT =
+  REGION && /^[a-z0-9-]+$/.test(REGION)
+    ? `https://api-${REGION}.hsforms.com/submissions/v3/integration/submit`
+    : undefined;
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const;
 
-export const hubspotConfigured = Boolean(PORTAL_ID && FORM_ID);
+export const hubspotConfigured = Boolean(PORTAL_ID && FORM_ID && HUBSPOT_ENDPOINT);
 
-function readUtm(): string {
-  const p = new URLSearchParams(window.location.search);
-  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
-  const found = keys.filter((k) => p.get(k)).map((k) => `${k}=${p.get(k)}`);
-  return found.join(' | ');
+function persistUtmValues(): void {
+  const query = new URLSearchParams(window.location.search);
+  const hasUtmValues = UTM_KEYS.some((key) => query.get(key));
+  if (!hasUtmValues) return;
+
+  UTM_KEYS.forEach((key) => {
+    const value = query.get(key);
+    try {
+      if (value) {
+        window.sessionStorage.setItem(key, value);
+      } else {
+        window.sessionStorage.removeItem(key);
+      }
+    } catch {
+      // UTM values from the current URL remain available if storage is unavailable.
+    }
+  });
 }
 
+function readUtmValues(): { name: string; value: string }[] {
+  const query = new URLSearchParams(window.location.search);
+
+  return UTM_KEYS.flatMap((name) => {
+    const fromQuery = query.get(name);
+    if (fromQuery) return [{ name, value: fromQuery }];
+
+    try {
+      const saved = window.sessionStorage.getItem(name);
+      return saved ? [{ name, value: saved }] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
+persistUtmValues();
+
 export async function submitLead(lead: LeadPayload): Promise<void> {
-  if (!hubspotConfigured) throw new Error('HUBSPOT_NOT_CONFIGURED');
-
-  // TODO: لما تتعمل custom properties في HubSpot (sector, utm_*, source_page)
-  // انقل القيم دي من داخل message لحقول مستقلة.
-  const utm = readUtm();
-  const extra = [
-    lead.sector ? `القطاع: ${lead.sector}` : '',
-    `الصفحة: ${window.location.pathname}`,
-    utm ? `الحملة: ${utm}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-
+  if (!PORTAL_ID || !FORM_ID || !HUBSPOT_ENDPOINT) throw new Error('HUBSPOT_NOT_CONFIGURED');
   const fields = [
     { name: 'firstname', value: lead.name },
     { name: 'phone', value: lead.phone },
-    ...(lead.email ? [{ name: 'email', value: lead.email }] : []),
-    ...(lead.company ? [{ name: 'company', value: lead.company }] : []),
-    ...(lead.sector ? [{ name: 'sector', value: lead.sector }] : []),
-    ...([['utm_source','utm_source'],['utm_medium','utm_medium'],['utm_campaign','utm_campaign'],['utm_term','utm_term'],['utm_content','utm_content'],['gclid','gclid'],['fbclid','fbclid']] as const)
-      .map(([key, name]) => ({ key, name, value: new URLSearchParams(window.location.search).get(key) }))
-      .filter((item) => item.value)
-      .map(({ name, value }) => ({ name, value: value! })),
+    { name: 'sector', value: lead.sector },
+    ...readUtmValues(),
     { name: 'source_page', value: window.location.pathname },
-    { name: 'message', value: `${lead.message ?? ''}\n\n${extra}`.trim() },
   ];
 
   const res = await fetch(
-    `https://api.hsforms.com/submissions/v3/integration/submit/${PORTAL_ID}/${FORM_ID}`,
+    `${HUBSPOT_ENDPOINT}/${PORTAL_ID}/${FORM_ID}`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

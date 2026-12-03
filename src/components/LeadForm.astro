@@ -3,9 +3,8 @@ import { sectors } from '../config/site';
 
 interface Props {
   id?: string;
-  compact?: boolean;
 }
-const { id = 'lead-form', compact = false } = Astro.props;
+const { id = 'lead-form' } = Astro.props;
 const field = 'w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20';
 ---
 
@@ -22,34 +21,14 @@ const field = 'w-full rounded-xl border border-gray-300 px-4 py-3 outline-none f
     <input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel" dir="ltr" class={field} />
   </div>
 
-  {!compact && (
-    <>
-      <div>
-        <label for={`${id}-company`} class="mb-1 block text-sm font-semibold">اسم الشركة / المكان (اختياري)</label>
-        <input id={`${id}-company`} name="company" maxlength="100" autocomplete="organization" class={field} />
-      </div>
-      <div>
-        <label for={`${id}-email`} class="mb-1 block text-sm font-semibold">الإيميل (اختياري)</label>
-        <input id={`${id}-email`} name="email" type="email" maxlength="120" autocomplete="email" dir="ltr" class={field} />
-      </div>
-    </>
-  )}
-
   <div>
     <label for={`${id}-sector`} class="mb-1 block text-sm font-semibold">نوع المكان</label>
-    <select id={`${id}-sector`} name="sector" class={field}>
+    <select id={`${id}-sector`} name="sector" required class={field}>
       <option value="">اختر...</option>
       {sectors.map((s) => <option value={s.title}>{s.title}</option>)}
-      <option value="أخرى">أخرى</option>
+      <option value="اخري">اخري</option>
     </select>
   </div>
-
-  {!compact && (
-    <div>
-      <label for={`${id}-message`} class="mb-1 block text-sm font-semibold">محتاج إيه؟ (اختياري)</label>
-      <textarea id={`${id}-message`} name="message" rows="3" maxlength="800" class={field}></textarea>
-    </div>
-  )}
 
   <!-- Honeypot: البوتات بتملاه، الإنسان مش بيشوفه -->
   <div class="hidden" aria-hidden="true">
@@ -85,8 +64,10 @@ const field = 'w-full rounded-xl border border-gray-300 px-4 py-3 outline-none f
       // 2) تحقق بسيط من الجهاز (التحقق الحقيقي لازم يتعمل كمان على HubSpot)
       const name = String(fd.get('name') ?? '').trim();
       const phone = String(fd.get('phone') ?? '').trim();
+      const sector = String(fd.get('sector') ?? '');
       if (name.length < 2) return say('من فضلك اكتب اسمك');
       if (!PHONE_RE.test(phone)) return say('رقم الموبايل غير صحيح');
+      if (!sector) return say('من فضلك اختر نوع المكان');
 
       // 3) كولداون بسيط ضد الضغط المتكرر
       try {
@@ -102,10 +83,7 @@ const field = 'w-full rounded-xl border border-gray-300 px-4 py-3 outline-none f
         await submitLead({
           name,
           phone,
-          email: String(fd.get('email') ?? '').trim() || undefined,
-          company: String(fd.get('company') ?? '').trim() || undefined,
-          sector: String(fd.get('sector') ?? '') || undefined,
-          message: String(fd.get('message') ?? '').trim() || undefined,
+          sector,
         });
         try { localStorage.setItem('lead_last', String(Date.now())); } catch {}
         form.reset();
