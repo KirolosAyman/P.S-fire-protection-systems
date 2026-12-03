@@ -61,7 +61,7 @@ export async function submitLead(lead: LeadPayload): Promise<void> {
   if (!PORTAL_ID || !FORM_ID || !HUBSPOT_ENDPOINT) throw new Error('HUBSPOT_NOT_CONFIGURED');
   const fields = [
     { name: 'firstname', value: lead.name },
-    { name: 'phone', value: lead.phone },
+    { name: 'hs_whatsapp_phone_number', value: lead.phone.replace(/[\s-]/g, '').replace(/^(\+?20|0)?(?=1\d{9}$)/, '+20') },
     { name: 'sector', value: lead.sector },
     ...readUtmValues(),
     { name: 'source_page', value: window.location.pathname },
