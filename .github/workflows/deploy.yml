@@ -20,9 +20,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v3
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check HubSpot build variables (temporary)
+        run: |
+          if [ -n "$PUBLIC_HUBSPOT_PORTAL_ID" ]; then echo "PUBLIC_HUBSPOT_PORTAL_ID=set"; else echo "PUBLIC_HUBSPOT_PORTAL_ID=EMPTY"; fi
+          if [ -n "$PUBLIC_HUBSPOT_FORM_ID" ]; then echo "PUBLIC_HUBSPOT_FORM_ID=set"; else echo "PUBLIC_HUBSPOT_FORM_ID=EMPTY"; fi
+          if [ -n "$PUBLIC_HUBSPOT_REGION" ]; then echo "PUBLIC_HUBSPOT_REGION=set"; else echo "PUBLIC_HUBSPOT_REGION=EMPTY"; fi
+        env:
+          PUBLIC_HUBSPOT_PORTAL_ID: ${{ vars.PUBLIC_HUBSPOT_PORTAL_ID }}
+          PUBLIC_HUBSPOT_FORM_ID: ${{ vars.PUBLIC_HUBSPOT_FORM_ID }}
+          PUBLIC_HUBSPOT_REGION: ${{ vars.PUBLIC_HUBSPOT_REGION }}
+      - name: Build Astro site
+        run: npm run build
         env:
           # GitHub Pages project site defaults. Replace with your custom domain later.
           SITE_URL: https://${{ github.repository_owner }}.github.io
@@ -33,6 +46,9 @@ jobs:
           PUBLIC_HUBSPOT_REGION: ${{ vars.PUBLIC_HUBSPOT_REGION }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ vars.PUBLIC_META_PIXEL_ID }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
