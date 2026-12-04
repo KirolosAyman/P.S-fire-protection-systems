@@ -46,7 +46,7 @@ jobs:
           PUBLIC_HUBSPOT_REGION: ${{ vars.PUBLIC_HUBSPOT_REGION }}
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
           PUBLIC_META_PIXEL_ID: ${{ vars.PUBLIC_META_PIXEL_ID }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
